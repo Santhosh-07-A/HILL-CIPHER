@@ -2,7 +2,6 @@
 HILL CIPHER
 EX. NO: 3 AIM:
  
-
 IMPLEMENTATION OF HILL CIPHER
  
 ## To write a C program to implement the hill cipher substitution techniques.
@@ -29,7 +28,56 @@ STEP-4: Multiply the two matrices to obtain the cipher text of length three.
 STEP-5: Combine all these groups to get the complete cipher text.
 
 ## PROGRAM 
+```c
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char p[100];
+    int k[3][3], i, j, n, a, b, c, x;
+
+    printf("Enter Plain Text: ");
+    scanf("%99s", p);
+
+    printf("Enter 3x3 Key Matrix:\n");
+    for(i = 0; i < 3; i++)
+        for(j = 0; j < 3; j++)
+            scanf("%d", &k[i][j]);
+
+    n = strlen(p);
+
+    for(i = 0; i < n; i++)
+        p[i] = toupper(p[i]);
+
+    printf("Encrypted Text: ");
+
+    for(i = 0; i < n; i += 3)
+    {
+        a = p[i] - 'A';
+        b = (i+1 < n) ? p[i+1] - 'A' : 23;
+        c = (i+2 < n) ? p[i+2] - 'A' : 23;
+
+        x = (k[0][0]*a + k[0][1]*b + k[0][2]*c) % 26;
+        printf("%c", x + 'A');
+
+        x = (k[1][0]*a + k[1][1]*b + k[1][2]*c) % 26;
+        printf("%c", x + 'A');
+
+        x = (k[2][0]*a + k[2][1]*b + k[2][2]*c) % 26;
+        printf("%c", x + 'A');
+    }
+
+    printf("\n");
+    return 0;
+}
+```
 
 ## OUTPUT
+<img width="1043" height="892" alt="image" src="https://github.com/user-attachments/assets/7efdc187-5663-4276-8433-dd1c5050fe23" />
 
 ## RESULT
+
+The Hill Cipher encryption technique was implemented successfully in C. The program accepts the plaintext and a 3×3 key matrix from the user and displays the corresponding ciphertext.
+
